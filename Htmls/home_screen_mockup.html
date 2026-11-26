@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Home Screen Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Anton&display=swap" rel="stylesheet">
+<style>
+/*
+  All sizes are in dp, measured from the reference screenshot (1159x2576 px = 411x913 dp, scale 2.82).
+  To use real artwork, set --img on any .art element, e.g. style="--img:url(poster.jpg)".
+*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#2a2a30;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Mulish','Segoe UI',Roboto,Arial,sans-serif;color:#fff}
+.stage{width:411px;height:913px;transform-origin:center center;flex:none}
+.phone{position:relative;width:411px;height:913px;overflow:hidden;background:#11131a}
+.abs{position:absolute}
+.art{background-image:var(--img,none),var(--bg);background-size:cover;background-position:center}
+
+/* top backdrop */
+.backdrop{left:0;top:0;width:411px;height:340px;background:linear-gradient(#605463 0,#5a4e5d 60px,#3d3541 130px,#1a1a21 250px,#11131a 335px)}
+
+/* header */
+.logo{left:14px;top:51px}
+.search{left:59px;top:48px;width:339px;height:39px;border-radius:6px;background:rgba(255,255,255,.18);display:flex;align-items:center;padding:0 13px 0 14px}
+.search svg{flex:none}
+.search span.t{margin-left:11px;font-size:16px;color:#f3eef4;flex:1;white-space:nowrap}
+.search span.s{font-size:16px;font-weight:800;color:#3ae17c}
+
+/* tabs */
+.tabs{left:-3px;top:98px;height:24px;display:flex;align-items:center;gap:22.5px;white-space:nowrap}
+.tabs span{font-size:15.5px;color:rgba(255,255,255,.72);font-weight:600}
+.tabs span.on{color:#fff;font-size:18px;font-weight:800}
+.tabs .mid{display:flex;align-items:center;gap:2px}
+.age{width:17px;height:17px;border-radius:50%;border:1.5px solid #d93a3a;background:rgba(217,58,58,.25);color:#fff;font-size:7.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:translateY(1px)}
+
+/* hero */
+.hero{left:42px;top:93px;width:327px;height:232px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 38px,#000 190px,transparent 100%);mask-image:linear-gradient(transparent 0,#000 38px,#000 190px,transparent 100%)}
+.hero .p{position:absolute;top:0;bottom:0}
+.hero .pl{left:0;width:150px;background:linear-gradient(160deg,#2f6bd6,#1a3f96 60%,#0f1f4a);clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+.hero .pc{left:60px;width:170px;background:radial-gradient(circle at 50% 28%,#ffd21f 0,#e5a812 38%,#2a2008 72%,#0a0a0a);clip-path:polygon(22% 0,100% 0,88% 100%,0 100%)}
+.hero .pr{right:0;width:130px;background:linear-gradient(200deg,#e5428f,#a42d8f 45%,#3d1a66 80%,#10081c);clip-path:polygon(25% 0,100% 0,100% 100%,0 100%)}
+.hero .face{position:absolute;border-radius:50%;filter:blur(.3px)}
+.hero .title{position:absolute;left:11px;bottom:8px;font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-size:36px;line-height:1;letter-spacing:.5px;color:#f4f4f4;transform:skewX(-4deg);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hero .title em{font-style:normal;color:#e32222}
+
+/* feature cards */
+.feat{top:323px;height:52px;border-radius:9px;background:rgba(32,34,44,.92);display:flex;align-items:center}
+.feat .th{position:absolute;left:9px;top:-17px;width:44px;height:61px;border-radius:3px}
+.feat .tx{position:absolute;left:57px;top:9px;white-space:nowrap}
+.feat h3{font-size:15px;font-weight:700;line-height:20px;letter-spacing:.1px}
+.feat .m{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:13.5px;color:#9a9ca8}
+.feat .m i{font-style:normal;color:#5b5e6a}
+.tvic{width:13px;height:11px}
+.play{position:absolute;left:236px;top:13px;width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#27e27a,#13c3b0);display:flex;align-items:center;justify-content:center}
+
+/* section titles */
+.h{left:13px;font-size:17.5px;font-weight:800;letter-spacing:.1px;white-space:nowrap}
+.all{right:13px;font-size:15px;color:#a3a5af;display:flex;align-items:center;gap:3px;font-weight:600}
+
+/* categories */
+.cats{left:13px;top:417px;display:flex;gap:9px}
+.cat{height:43px;border-radius:6px;display:flex;align-items:center;font-size:16px;font-weight:600;position:relative;overflow:hidden;color:#fff}
+.cat span{position:relative;z-index:2}
+.cat.a{width:44px;justify-content:center;background:linear-gradient(135deg,#1f3d3b,#16302f)}
+.cat.b{width:119px;padding-left:9px;background:linear-gradient(110deg,#6a5130 30%,#8a6a3e)}
+.cat.c{width:119px;padding-left:9px;background:linear-gradient(110deg,#2e5a3f 40%,#3d7a52)}
+.cat.b:after{content:"";position:absolute;right:-8px;top:-4px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 45% 55%,#e9a14a,#a56a2c 60%,transparent 72%);opacity:.65}
+.cat.c:after{content:"";position:absolute;right:-6px;top:-2px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#7cc7e8,#4a8d6a 60%,transparent 72%);opacity:.55}
+.cat:before{content:"";position:absolute;inset:0;background:rgba(15,17,22,.28);z-index:1}
+
+/* poster rows */
+.row{left:13px;display:flex;gap:9px}
+.card{flex:none;width:115px;height:187px;border-radius:8px;background:#1d202a;overflow:hidden}
+.card .art{position:relative;width:115px;height:159px;overflow:hidden}
+.card .lang{position:absolute;right:2px;top:2px;background:rgba(10,10,14,.72);border-radius:4px;font-size:11.5px;font-weight:600;line-height:21px;padding:0 6px;height:21px;z-index:3;letter-spacing:.2px}
+.card .nm{padding:0 5px;font-size:13.5px;line-height:28px;color:#d5d6dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.card .ttl{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:.95;text-shadow:0 2px 5px rgba(0,0,0,.7)}
+.fig{position:absolute;border-radius:50%}
+
+/* bottom nav */
+.nav{left:0;top:835px;width:411px;height:78px;border-radius:14px 14px 0 0;background:#1b1e28;box-shadow:0 -2px 12px rgba(0,0,0,.45);z-index:10}
+.nav .it{position:absolute;top:0;width:103px;height:78px;display:flex;flex-direction:column;align-items:center}
+.nav .it svg{margin-top:12px;height:28px}
+.nav .it span{margin-top:6px;font-size:12.8px;color:#b9bbc5;font-weight:600}
+.nav .it.on span{color:#fff}
+.dot{position:absolute;left:62px;top:11px;width:7px;height:7px;border-radius:50%;background:#f0413a}
+.gest{left:134px;top:904px;width:143px;height:4px;border-radius:3px;background:#e9e9ec;z-index:11}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="phone">
+
+  <div class="abs backdrop"></div>
+
+  <!-- logo + search -->
+  <svg class="abs logo" width="32" height="35" viewBox="0 0 32 35"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fd6a6"/><stop offset="1" stop-color="#2d8cf0"/></linearGradient></defs><path d="M2 3q0-2 2-2l24 14q2 2 0 4L4 33q-2 0-2-2z" fill="url(#lg)"/><path d="M12 6h8v10h5l-9 11-9-11h5z" fill="#3fe05a" stroke="#0f2a2a" stroke-width="1"/></svg>
+  <div class="abs search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f3eef4" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+    <span class="t">The Family Business</span><span class="s">Search</span>
+  </div>
+
+  <!-- hero -->
+  <div class="abs hero art" style="--bg:#0a0a0c">
+    <div class="p pl"></div><div class="p pr"></div><div class="p pc"></div>
+    <div class="face" style="left:62px;top:60px;width:58px;height:70px;background:#17306e;opacity:.8"></div>
+    <div class="face" style="left:107px;top:55px;width:62px;height:76px;background:#f2c63a;box-shadow:inset -10px -8px 0 rgba(0,0,0,.35)"></div>
+    <div class="face" style="left:104px;top:42px;width:70px;height:38px;border-radius:50% 50% 30% 30%;background:#0b0b0d"></div>
+    <div class="face" style="left:228px;top:55px;width:48px;height:70px;background:#e0589c;opacity:.85"></div>
+    <div class="face" style="left:178px;top:150px;width:60px;height:46px;border-radius:50% 50% 20% 20%;background:#0c0c0e"></div>
+    <div class="title">BLACK T<em>O</em>RCH</div>
+  </div>
+
+  <!-- tabs (above hero) -->
+  <div class="abs tabs">
+    <span>Channel</span>
+    <span class="mid">Midnight<b class="age">18</b></span>
+    <span class="on">Anime</span>
+    <span>ShortTV</span>
+    <span>Kids</span>
+    <span>Edu</span>
+  </div>
+
+  <!-- feature cards -->
+  <div class="abs feat" style="left:13px;width:257px">
+    <div class="th art" style="--bg:linear-gradient(160deg,#c43b3b,#1b2a5e 55%,#0b0b12)"></div>
+    <div class="tx"><h3>Black Torch [Hindi]</h3>
+      <div class="m"><svg class="tvic" viewBox="0 0 13 11"><rect x="0" y="2.5" width="13" height="8.5" rx="2" fill="#b8bac4"/><path d="M3.5 0l3 2.5L9.5 0" stroke="#b8bac4" stroke-width="1.3" fill="none"/><text x="2.4" y="9.4" font-size="6.5" font-weight="900" fill="#20222c" font-family="Arial">TV</text></svg><i>|</i>2026<i>|</i>Anime</div></div>
+    <div class="play"><svg width="12" height="13" viewBox="0 0 12 13"><path d="M2 1.2v10.6L10.5 6.5z" fill="#0c1f1a"/></svg></div>
+  </div>
+  <div class="abs feat" style="left:279px;width:300px">
+    <div class="th art" style="--bg:linear-gradient(160deg,#a9b7f0,#f3d9d0 50%,#f6f1ea)"></div>
+    <div class="tx"><h3>Overgeared [Hindi]</h3>
+      <div class="m"><svg class="tvic" viewBox="0 0 13 11"><rect x="0" y="2.5" width="13" height="8.5" rx="2" fill="#b8bac4"/><path d="M3.5 0l3 2.5L9.5 0" stroke="#b8bac4" stroke-width="1.3" fill="none"/><text x="2.4" y="9.4" font-size="6.5" font-weight="900" fill="#20222c" font-family="Arial">TV</text></svg><i>|</i>2026<i>|</i>Anime</div></div>
+  </div>
+
+  <!-- categories -->
+  <div class="abs h" style="top:392px">Categories</div>
+  <div class="abs cats"><div class="cat a"><span>All</span></div><div class="cat b"><span>Anime</span></div><div class="cat c"><span>US Animation</span></div></div>
+
+  <!-- trending 1 -->
+  <div class="abs h" style="top:476px">Trending Now</div>
+  <div class="abs all" style="top:476px">All <svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="#a3a5af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div>
+
+  <!-- trending 2 -->
+  <div class="abs h" style="top:705px">Trending Now</div>
+  <div class="abs all" style="top:705px">All <svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="#a3a5af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l6 6-6 6"/></svg></div>
+
+  <!-- poster rows (identical content, as in the screenshot) -->
+  <div class="abs row" style="top:501px" id="r1"></div>
+  <div class="abs row" style="top:730px" id="r2"></div>
+
+  <!-- bottom nav -->
+  <div class="abs nav">
+    <div class="it on" style="left:0">
+      <svg width="32" height="30" viewBox="0 0 32 30"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fe07c"/><stop offset="1" stop-color="#16b6d0"/></linearGradient></defs><path d="M16 2l11 6.2v13.6L16 28 5 21.8V8.2z" fill="url(#hg)" stroke="url(#hg)" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="12" width="4" height="7" rx="1.6" fill="#10141c"/></svg>
+      <span>Home</span></div>
+    <div class="it" style="left:103px">
+      <svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#c5c7d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="19" rx="4"/><path d="M13 9l7 4.5-7 4.5z" fill="#c5c7d0"/><path d="M9 26.5h14" stroke-width="2.6"/></svg>
+      <span>ShortTV</span></div>
+    <div class="it" style="left:206px">
+      <svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#c5c7d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="26" height="26" rx="5"/><path d="M16 8v11M11 15l5 5 5-5"/></svg>
+      <span>Downloads</span></div>
+    <div class="it" style="left:309px">
+      <svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="#c5c7d0" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="9" r="6"/><path d="M4 26c0-5.5 5-8.5 12-8.5s12 3 12 8.5z"/></svg>
+      <span>Me</span><i class="dot"></i></div>
+  </div>
+  <div class="abs gest"></div>
+</div>
+</div>
+
+<script>
+/* ---- poster data: swap --img with real artwork if available ---- */
+var posters=[
+ {name:"The Rising of th…",bg:"linear-gradient(180deg,#6a5a4e 0,#8f7a60 25%,#3f4a52 60%,#1a2128 100%)",t:'<div class="ttl" style="top:112px;font-family:Georgia,serif;font-size:10px;font-weight:600;color:#e8e2d4">The Rising of</div><div class="ttl" style="top:121px;font-family:Georgia,serif;font-size:27px;color:#f1ece0;font-variant:small-caps">Shield<br>Hero 3</div>',f:'<i class="fig" style="left:8px;top:18px;width:30px;height:40px;background:#b9a98c"></i><i class="fig" style="left:70px;top:22px;width:30px;height:40px;background:#a04a3f"></i><i class="fig" style="left:44px;top:56px;width:28px;height:34px;background:#2f4b3f"></i>'},
+ {name:"Dr. Stone [Hindi]",bg:"linear-gradient(180deg,#4c8a3a 0,#78b04a 30%,#e8dcc0 62%,#c9b98f 100%)",t:'<div class="ttl" style="top:6px;font-family:Anton,Impact,sans-serif;font-size:25px;color:#f08a1c;letter-spacing:.5px;-webkit-text-stroke:1px #fff">Dr.STONE</div>',f:'<i class="fig" style="left:38px;top:62px;width:40px;height:50px;background:#d8e8c8"></i><i class="fig" style="left:6px;top:70px;width:30px;height:40px;background:#f1c94a"></i><i class="fig" style="left:80px;top:72px;width:30px;height:40px;background:#6a4a2e"></i>'},
+ {name:"Daemons of the…",bg:"linear-gradient(180deg,#3a3c9a 0,#5a54b8 35%,#2a2a6a 70%,#16163a 100%)",t:'<div class="ttl" style="top:118px;font-family:Anton,Impact,sans-serif;font-size:17px;color:#f3efe6;letter-spacing:.3px">DAEMONS<br><span style="font-size:11px;font-family:Georgia,serif">SHADOW REALM</span></div>',f:'<i class="fig" style="left:30px;top:30px;width:46px;height:70px;background:#13111f"></i><i class="fig" style="left:20px;top:72px;width:36px;height:34px;background:#f0a23a"></i><i class="fig" style="left:78px;top:40px;width:30px;height:60px;background:#d9556b;opacity:.6"></i>'},
+ {name:"The …",bg:"linear-gradient(180deg,#8a4f2c 0,#a8683a 30%,#5a3a2a 60%,#1e1a1c 100%)",t:'<div class="ttl" style="top:118px;font-family:Georgia,serif;font-size:16px;color:#6fd3d8;text-align:left;left:6px">THI</div>',f:'<i class="fig" style="left:-10px;top:20px;width:50px;height:80px;background:#d9a066"></i>'}
+];
+function build(id){
+  var h="";
+  posters.forEach(function(p){
+    h+='<div class="card"><div class="art" style="--bg:'+p.bg+'"><span class="lang">Hindi</span>'+p.f+p.t+'</div><div class="nm">'+p.name+'</div></div>';
+  });
+  document.getElementById(id).innerHTML=h;
+}
+build("r1");build("r2");
+
+/* scale the 411x913 phone to fit any window */
+function fit(){
+  var s=Math.min(innerWidth/411,innerHeight/913);
+  document.getElementById("stage").style.transform="scale("+s+")";
+}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>

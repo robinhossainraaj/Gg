@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Screen Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+  Sizes are dp measured from the reference screenshot (1159x2576 px = 411x913 dp, scale 2.82). No status bar.
+  Real posters: set --img on any .po element, e.g. style="--img:url(poster.jpg)".
+*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#2a2a30;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Mulish','Segoe UI',Roboto,Arial,sans-serif;color:#fff}
+.stage{width:411px;height:913px;flex:none;transform-origin:center center}
+.phone{position:relative;width:411px;height:913px;overflow:hidden;background:#12141a}
+.abs{position:absolute}
+
+/* header */
+.back{left:19px;top:60px}
+.search{left:48px;top:51px;width:312px;height:39px;border-radius:6px;background:#2a2c32;display:flex;align-items:center;padding-left:14px}
+.search .t{margin-left:13px;font-size:16.5px;color:#8d8f97;flex:1;white-space:nowrap}
+.search .s{position:absolute;left:248px;font-size:16.5px;font-weight:800;color:#3ae17c}
+.mic{left:376px;top:60px}
+.line{left:0;top:99px;width:411px;height:1px;background:#1f2128}
+
+/* sections */
+.h{left:13px;font-size:19px;font-weight:700;white-space:nowrap}
+.clear{left:344px;top:114px;display:flex;align-items:center;gap:5px;font-size:15.5px;color:#a9abb3;white-space:nowrap}
+.chip{position:absolute;height:26px;padding:0 9px;border-radius:4px;background:#25272e;font-size:14px;line-height:26px;color:#ebecef;white-space:nowrap;font-weight:400}
+.chip.tall{height:31px;line-height:31px}
+
+/* tabs */
+.tabs{left:13px;top:355px;height:28px;width:420px;display:flex;align-items:center;white-space:nowrap}
+.tabs .ic{margin-right:7px}
+.tabs span{font-size:17.5px;color:#a2a4ac;margin-right:22.7px;position:relative;font-weight:500}
+.tabs span.on{color:#fff;font-weight:800;font-size:20px}
+.ul{left:40px;top:385px;width:47px;height:2px;background:#fff;border-radius:1px}
+.tline{left:13px;top:387px;width:385px;height:1px;background:#23252c}
+
+/* list panels */
+.panel{position:absolute;top:402px;width:369px;height:560px;border-radius:10px;background:#16181f;border:1px solid #20222a;overflow:hidden}
+.panel:before{content:"";position:absolute;left:-30px;top:-20px;width:120px;height:140px;background:radial-gradient(circle at 40% 40%,rgba(255,45,120,.28),rgba(255,45,120,.12) 45%,transparent 70%)}
+.it{position:absolute;left:0;width:369px;height:90px}
+.po{position:absolute;left:12px;top:12px;width:55px;height:77px;border-radius:4px;overflow:hidden;background-image:var(--img,none),var(--bg);background-size:cover;background-position:center}
+.po .fig{position:absolute;border-radius:50%}
+.po .lg{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:11.5px;font-weight:600;text-align:center;line-height:1;padding-top:12px;color:#f3f3f3}
+.rk{position:absolute;left:0;top:0;width:17px;height:17px;border-radius:4px 0 5px 0;font-size:13px;font-weight:800;text-align:center;line-height:17px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);z-index:2}
+.rk.r1{background:#ff2b8e}.rk.r2{background:#ff7a1c}.rk.r3{background:#f2a91c}
+.nm{position:absolute;left:77px;top:15px;font-size:16.5px;font-weight:700;line-height:22px;white-space:nowrap;letter-spacing:.1px}
+.mt{position:absolute;left:77px;top:44px;display:flex;align-items:center;gap:4.6px;font-size:15px;color:#9fa1aa;white-space:nowrap;line-height:20px}
+.mt i{font-style:normal;color:#4a4d57;font-weight:300}
+.mt .sc{color:#e8b020}
+.gest{left:134px;top:904px;width:143px;height:4px;border-radius:3px;background:#e0e0e4;z-index:20}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="phone">
+
+  <!-- header -->
+  <svg class="abs back" width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2L6 12l11 10"/></svg>
+  <div class="abs search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8c9ce" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+    <span class="t">The Legend of Korra</span><span class="s">Search</span>
+  </div>
+  <svg class="abs mic" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="5" y="1" width="8" height="12" rx="4"/><path d="M1.5 10a7.5 7.5 0 0 0 15 0M9 17.5V21"/></svg>
+  <div class="abs line"></div>
+
+  <!-- recent -->
+  <div class="abs h" style="top:112px">Recent</div>
+  <div class="abs clear"><svg width="13" height="15" viewBox="0 0 13 15" fill="none" stroke="#a9abb3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3.2h11M4.5 3.2V1.5h4v1.7M2.2 3.2l.6 10.3h7.4l.6-10.3M5 6v5M8 6v5"/></svg>Clear</div>
+  <div class="chip" style="left:13px;top:142px">Link Click [French dub]</div>
+  <div class="chip" style="left:170px;top:142px">The Adjustment Bureau</div>
+  <div class="chip" style="left:13px;top:177px">The Odyssey</div>
+  <div class="chip" style="left:113px;top:177px">The Departed</div>
+
+  <!-- everyone is searching -->
+  <svg class="abs" style="left:18px;top:228px" width="18" height="21" viewBox="0 0 18 21"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#f2551c"/></linearGradient></defs><path d="M9.5 0c.6 3.5 2.2 5 3.6 6.8C15.6 9.5 17.6 11.6 17.6 14.6 17.6 18.2 14 21 9 21S.4 18.2.4 14.6c0-2.8 1.6-4.6 2.6-5.8.5 1.2 1.2 2 2 2.2C4.2 7.5 6.2 3 9.5 0z" fill="url(#fl)"/><path d="M9 21c-2.4 0-4-1.6-4-3.6 0-2.2 2-3.2 2.8-5.6 2.4 1.6 5.2 3 5.2 5.6 0 2.2-1.6 3.6-4 3.6z" fill="#ffc94a" opacity=".6"/></svg>
+  <div class="abs h" style="left:40px;top:226px">Everyone is searching</div>
+  <div class="chip" style="left:13px;top:265px">The Terminal List</div>
+  <div class="chip" style="left:142px;top:265px">The Witcher</div>
+  <div class="chip tall" style="left:13px;top:300px">The Mentalist [ترجمة عربية]</div>
+  <div class="chip" style="left:191px;top:302.5px">The Punisher</div>
+
+  <!-- tabs -->
+  <div class="abs tabs">
+    <svg class="ic" width="19" height="19" viewBox="0 0 19 19"><path d="M9.5 0l1.6 2.6-1.6 2.6-1.6-2.6z" fill="#ff6a3d"/><rect x="6.5" y="6.5" width="6" height="6" fill="#ff2b8e"/><rect x="0" y="13" width="6" height="6" fill="#ff2b8e"/><rect x="6.5" y="13" width="6" height="6" fill="#ff2b8e"/><rect x="13" y="13" width="6" height="6" fill="#d83ad6"/></svg>
+    <span class="on">Movie</span><span>Series</span><span>Short TV</span><span>Music</span><span>Community</span>
+  </div>
+  <div class="abs tline"></div>
+  <div class="abs ul"></div>
+
+  <div id="panels"></div>
+  <div class="abs gest"></div>
+</div>
+</div>
+
+<script>
+var film='<svg width="13" height="13" viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="6.5" fill="#c9cad1"/><circle cx="6.5" cy="3" r="1.5" fill="#16181f"/><circle cx="6.5" cy="10" r="1.5" fill="#16181f"/><circle cx="3" cy="6.5" r="1.5" fill="#16181f"/><circle cx="10" cy="6.5" r="1.5" fill="#16181f"/><circle cx="6.5" cy="6.5" r="1" fill="#16181f"/></svg>';
+var star='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.5 5.7 21.2l1.5-7.1L1.8 9.2 9 8.4z" fill="#e8b020"/></svg>';
+
+/* data: artwork is approximated with gradients; replace with real images via --img */
+var A=[
+ {n:"Ranabaali [Hindi]",s:"6.7",y:"2026",c:"India",g:"Action",hi:1,bg:"linear-gradient(180deg,#8f5a2a 0,#b6803a 30%,#4a3020 65%,#16110d)",f:'<i class="fig" style="left:12px;top:22px;width:30px;height:38px;background:#c18a63"></i><i class="fig" style="left:8px;top:8px;width:38px;height:22px;background:#3a2412"></i>'},
+ {n:"Jailer 2 [Hindi]",s:"7.7",y:"2026",c:"India",g:"Action",hi:1,bg:"linear-gradient(180deg,#e0791f 0,#c4501a 40%,#6a2a14 75%,#2a1610)",f:'<i class="fig" style="left:16px;top:6px;width:24px;height:38px;background:#3b2a22"></i><i class="fig" style="left:4px;top:40px;width:22px;height:26px;background:#f0b64a"></i>'},
+ {n:"Take Care of Yourself",s:"6.2",y:"2026",c:"Egypt",g:"Action",bg:"linear-gradient(180deg,#6d7d8c 0,#98a6ae 40%,#4a525a 75%,#2a2e34)",f:'<i class="fig" style="left:22px;top:12px;width:22px;height:46px;background:#efe9e2"></i><i class="fig" style="left:8px;top:40px;width:22px;height:26px;background:#d9a83a;opacity:.85"></i>'},
+ {n:"The Odyssey",s:"8.4",y:"2026",c:"United Kingdom",g:"Action",bg:"radial-gradient(circle at 70% 28%,#ff8a2a 0,#b8421a 25%,#2a1610 60%,#0e0a09)",f:''},
+ {n:"Saqr W Kanaria",s:"6.3",y:"2026",c:"Egypt",g:"Action",bg:"linear-gradient(180deg,#4a8f6a 0,#e8c24a 35%,#d9453a 70%,#7a2a2a)",f:'<i class="fig" style="left:6px;top:30px;width:20px;height:30px;background:#f2e3c8"></i><i class="fig" style="left:30px;top:34px;width:20px;height:30px;background:#c9d4ea"></i>'},
+ {n:"Parivarik ManuRanjan",s:"6.5",y:"2026",c:"India",g:"Comedy",bg:"linear-gradient(180deg,#6f9fd8 0,#a7c4e4 35%,#d8c4a8 70%,#8a6a50)",f:'<i class="fig" style="left:8px;top:34px;width:22px;height:34px;background:#3d4a6a"></i><i class="fig" style="left:30px;top:38px;width:20px;height:32px;background:#e8a98a"></i>'}
+];
+var B=[
+ {bg:"linear-gradient(180deg,#1a1216,#4a1a22 60%,#120d10)",f:''},
+ {bg:"linear-gradient(180deg,#3a2a30,#8a6a60 50%,#2a2024)",f:''},
+ {bg:"linear-gradient(180deg,#e8e4de,#c8bfb2 60%,#6a5a4a)",f:''},
+ {bg:"linear-gradient(180deg,#1a2a4a,#2a4a8a 50%,#10182a)",f:''},
+ {bg:"linear-gradient(180deg,#2a1a1a,#5a2a2a 60%,#0e0a0a)",f:''},
+ {bg:"linear-gradient(180deg,#6a8a9a,#9ab0b8 50%,#3a4a52)",f:''}
+];
+function panel(left,data,full){
+  var h='<div class="panel" style="left:'+left+'px">';
+  data.forEach(function(d,i){
+    var k=i+1, rk='<div class="rk'+(k<4?' r'+k:'')+'">'+k+'</div>';
+    h+='<div class="it" style="top:'+(i*90+0)+'px"><div class="po" style="--bg:'+d.bg+'">'+rk+d.f+(d.hi?'<div class="lg">Hindi</div>':'')+'</div>';
+    if(full) h+='<div class="nm">'+d.n+'</div><div class="mt">'+film+'<i>|</i>'+star+'<span class="sc">'+d.s+'</span><i>|</i>'+d.y+'<i>|</i>'+d.c+'<i>|</i>'+d.g+'</div>';
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+document.getElementById("panels").innerHTML=panel(13,A,true)+panel(382,B,false);
+
+function fit(){var s=Math.min(innerWidth/411,innerHeight/913);document.getElementById("stage").style.transform="scale("+s+")"}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>
